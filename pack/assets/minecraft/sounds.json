@@ -1,0 +1,18 @@
+{
+  "entity.happy_ghast.ambient": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "silence_happy_ghast_ambient:silence"
+      }
+    ]
+  },
+  "entity.ghastling.ambient": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "silence_happy_ghast_ambient:silence"
+      }
+    ]
+  }
+}
