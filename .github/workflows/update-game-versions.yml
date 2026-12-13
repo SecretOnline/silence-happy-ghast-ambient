@@ -1,0 +1,24 @@
+name: Update game versions
+
+on:
+  schedule:
+    - cron: "0 0 * * 4"
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only log what would change
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  update-game-versions:
+    permissions:
+      contents: read
+    uses: SecretOnline/minecraft-actions/.github/workflows/pack-update-game-versions.yml@550f3b5766617dd399725e41963fdcd9d1bf95bb # v2.6.0
+    with:
+      dry-run: ${{ inputs.dry-run == true }}
+    secrets:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}

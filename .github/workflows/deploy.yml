@@ -1,0 +1,53 @@
+name: Release
+run-name: Release (${{ inputs.version }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      is-release:
+        description: Publish release
+        required: true
+        type: boolean
+      version:
+        description: Pack version (e.g. 1.0.2)
+        required: true
+        type: string
+      game-versions:
+        description: Minecraft versions or ranges (e.g. [1.21.9,26.4] or [1.21.9,))
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  check-sounds:
+    name: Check sounds
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check sounds
+        uses: SecretOnline/minecraft-actions/check-pack-sounds@550f3b5766617dd399725e41963fdcd9d1bf95bb # v2.6.0
+
+  release:
+    needs: check-sounds
+    permissions:
+      contents: write
+    uses: SecretOnline/minecraft-actions/.github/workflows/pack-release.yml@550f3b5766617dd399725e41963fdcd9d1bf95bb # v2.6.0
+    with:
+      version: ${{ inputs.version }}
+      game-versions: ${{ inputs.game-versions }}
+      is-release: ${{ inputs.is-release }}
+    secrets:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
